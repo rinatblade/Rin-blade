@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="#000000">
+    <ImageView android:id="@+id/wallpaper"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:src="@drawable/blade_wallpaper1" android:scaleType="centerCrop" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="24dp">
+        <TextView android:id="@+id/clock"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="00:00" android:textSize="58sp" android:textColor="#FF1414"
+            android:shadowColor="#FF0000" android:shadowRadius="18" />
+        <TextView android:id="@+id/dateText"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="DAYWALKER" android:textColor="#FFFFFF"
+            android:textSize="13sp" android:letterSpacing="0.3" />
+    </LinearLayout>
+    <Button android:id="@+id/drawerBtn"
+        android:layout_width="match_parent" android:layout_height="56dp"
+        android:layout_gravity="bottom" android:text="▲  ВСЕ ПРИЛОЖЕНИЯ  ▲"
+        android:textColor="#FF1414" android:background="#CC000000" />
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/appsList"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:background="#EE000000" android:visibility="gone" android:padding="16dp" />
+</FrameLayout>
