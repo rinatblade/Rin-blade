@@ -29,6 +29,7 @@ class AppsAdapter(private val ctx: Context, private val items: List<ResolveInfo>
         val pkg = app.activityInfo.packageName
         val bladeIcon = bladeIconFor(pkg)
         if (bladeIcon != 0) h.icon.setImageResource(bladeIcon) else h.icon.setImageDrawable(app.loadIcon(pm))
+        BladeFont.get(ctx)?.let { h.name.typeface = it }
         h.name.text = app.loadLabel(pm)
         h.itemView.setOnClickListener {
             pm.getLaunchIntentForPackage(app.activityInfo.packageName)?.let { ctx.startActivity(it) }

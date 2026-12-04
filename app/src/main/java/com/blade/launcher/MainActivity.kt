@@ -1,6 +1,5 @@
 package com.blade.launcher
 
-import android.graphics.Typeface
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
@@ -29,7 +28,12 @@ class MainActivity : AppCompatActivity() {
         val date = findViewById<TextView>(R.id.dateText)
         apps = findViewById(R.id.appsList)
 
-        try { clock.typeface = Typeface.createFromAsset(assets, "blade_font.ttf") } catch (_: Exception) {}
+        val tf = BladeFont.get(this)
+        if (tf != null) {
+            clock.typeface = tf
+            date.typeface = tf
+            findViewById<Button>(R.id.drawerBtn).typeface = tf
+        }
         clock.text = SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date())
         date.text = SimpleDateFormat("dd MMMM  |  'DAYWALKER'", Locale("ru")).format(Date()).uppercase()
 
